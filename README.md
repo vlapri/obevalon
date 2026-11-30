@@ -15,8 +15,6 @@ Statická stránka připravená pro **GitHub Pages**, která slouží jako rozce
 
 ## Publikace na GitHub Pages
 
-V nastavení repozitáře (**Settings → Pages**) nastavte:
-- **Source**: `Deploy from a branch`
-- **Branch**: `main` a složku `/ (root)`
+Stránka běží na **https://vlapri.github.io/obevalon/**.
 
-Po uložení bude stránka dostupná na `https://vlapri.github.io/obevalon/`.
+Nasazení probíhá automaticky při každém pushi do větve `main` pomocí GitHub Actions workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) (lze jej také kdykoli spustit ručně v záložce **Actions**).

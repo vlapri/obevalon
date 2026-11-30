@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obevalon — Rozcestník projektů</title>
+  <meta
+    name="description"
+    content="Rozcestník projektů Obevalon (vlapri) na GitHubu a GitHub Pages: prohlížečové hry z prostředí průmyslovky a praktické desktopové nástroje."
+  />
+  <meta property="og:title" content="Obevalon — Rozcestník projektů" />
+  <meta
+    property="og:description"
+    content="Prohlížečové hry ze strojních a elektro dílen, desktopové utility a skripty z dílny Obevalon."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f3efe6" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('obevalon-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#projekty">Přejít na seznam projektů</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="topbar">
+        <a class="brand-mark" id="brand-home" href="./" aria-label="Obevalon — domů">
+          <img class="brand-logo" src="favicon.svg" alt="" width="34" height="34" />
+          <span class="brand-text">
+            <span class="brand-name">Obevalon</span>
+            <span class="brand-sub">vlapri / katalog</span>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <a
+            class="topbar-link"
+            id="github-profile-link"
+            href="https://github.com/vlapri"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profil vlapri"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+            <span>github.com/vlapri</span>
+          </a>
+
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Přepnout světlý a tmavý motiv"
+            aria-pressed="false"
+            title="Přepnout motiv"
+          >
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+            <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="masthead">
+        <div class="masthead-copy">
+          <h1 class="masthead-title">Rozcestník projektů</h1>
+          <p class="masthead-lead">
+            Prohlížečové hry ze strojních a elektro dílen, školní arkády i praktické desktopové nástroje z dílny Obevalon. Vyberte dlaždici a otevřete projekt.
+          </p>
+        </div>
+
+        <nav class="filter-bar" aria-label="Filtrovat projekty podle typu">
+          <button class="filter-btn" id="filter-all" type="button" data-filter="all" aria-pressed="true">
+            <span>Vše</span>
+            <span class="filter-count">8</span>
+          </button>
+          <button class="filter-btn" id="filter-games" type="button" data-filter="games" aria-pressed="false">
+            <span>Hry</span>
+            <span class="filter-count">6</span>
+          </button>
+          <button class="filter-btn" id="filter-tools" type="button" data-filter="tools" aria-pressed="false">
+            <span>Nástroje</span>
+            <span class="filter-count">2</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="catalog-main" id="projekty">
+      <section class="projects-grid" id="projects-grid" aria-label="Dlaždice projektů Obevalon">
+
+        <!-- 1. Kachny -->
+        <a
+          class="project-tile"
+          id="tile-kachny"
+          href="https://github.com/vlapri/Kachny"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-category="tools"
+        >
+          <div class="tile-visual">
+            <svg class="tile-art" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="200" fill="#1b4d44"/>
+              <rect x="0" y="164" width="320" height="36" fill="#13332d"/>
+              <rect x="16" y="176" width="52" height="12" rx="3" fill="#2c6f62"/>
+              <rect x="78" y="176" width="28" height="12" rx="3" fill="#255d53"/>
+              <rect x="268" y="177" width="36" height="10" rx="3" fill="#2c6f62"/>
+              <!-- Speech bubble -->
+              <g class="anim-shift">
+                <rect x="174" y="34" width="102" height="44" rx="10" fill="#fbf7ec"/>
+                <polygon points="186,78 176,92 200,78" fill="#fbf7ec"/>
+                <text x="225" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" fill="#181c20">KVÁK!</text>
+              </g>
+              <!-- Duck character -->
+              <g class="anim-bob">
+                <!-- Shadow -->
+                <ellipse cx="128" cy="162" rx="34" ry="6" fill="#0d2621" opacity="0.5"/>
+                <!-- Legs -->
+                <path d="M116 146 L112 160 M112 160 L102 160 M112 160 L120 160" stroke="#d97224" stroke-width="4" stroke-linecap="round"/>
+                <path d="M138 146 L142 160 M142 160 L134 160 M142 160 L152 160" stroke="#d97224" stroke-width="4" stroke-linecap="round"/>
+                <!-- Body -->
+                <path d="M84 126 C84 108 106 104 128 104 C150 104 166 114 166 130 C166 144 150 150 124 150 C98 150 84 142 84 126 Z" fill="#f0b92b"/>
+                <!-- Tail -->
+                <polygon points="88,118 72,106 86,130" fill="#dca31d"/>
+                <!-- Wing -->
+                <path d="M104 122 C116 116 138 118 144 130 C134 138 112 138 104 122 Z" fill="#dca31d"/>
+                <!-- Head -->
+                <circle cx="152" cy="92" r="22" fill="#f5c43c"/>
+                <!-- Beak -->
+                <path d="M170 90 L192 94 L170 101 Z" fill="#df6b20"/>
+                <!-- Eye -->
+                <circle cx="159" cy="87" r="3.6" fill="#181c20"/>
+                <circle cx="160.2" cy="85.8" r="1.1" fill="#ffffff"/>
+              </g>
+              <!-- Bread roll -->
+              <rect x="230" y="148" width="24" height="12" rx="6" fill="#d9a15b" transform="rotate(-8 242 154)"/>
+            </svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-meta">
+              <span class="tile-index">01</span>
+              <span class="tile-kind">Desktop skript</span>
+            </div>
+            <h2 class="tile-title">Kachny</h2>
+            <p class="tile-desc">
+              Animovaná kachna (a další postavičky), která běhá po obrazovce, kváká a sype hlášky. Verze pro Windows PowerShell i Linux.
+            </p>
+            <div class="tile-footer">
+              <span class="tile-dest">
+                <svg class="tile-dest-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+                GitHub repozitář
+              </span>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2. obevalon_audio_control_panel -->
+        <a
+          class="project-tile"
+          id="tile-audio-control-panel"
+          href="https://github.com/vlapri/obevalon_audio_control_panel/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-category="tools"
+        >
+          <div class="tile-visual">
+            <svg class="tile-art" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="200" fill="#1e272e"/>
+              <!-- Hardware panel frame -->
+              <rect x="24" y="22" width="272" height="156" rx="12" fill="#28333c" stroke="#3c4b57" stroke-width="1.5"/>
+              <!-- Output selector rows -->
+              <rect x="42" y="40" width="142" height="32" rx="6" fill="#e08e26"/>
+              <circle cx="58" cy="56" r="5" fill="#1e272e"/>
+              <text x="72" y="60" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1e272e">REPRODUKTORY</text>
+              <rect x="42" y="80" width="142" height="30" rx="6" fill="#1d252b" stroke="#3c4b57" stroke-width="1"/>
+              <circle cx="58" cy="95" r="4" fill="#5e707d"/>
+              <text x="72" y="99" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#9fb0bd">HDMI PROJEKTOR</text>
+              <!-- Mic fader -->
+              <text x="42" y="132" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#899aa6">MIKROFON</text>
+              <rect x="42" y="142" width="142" height="8" rx="4" fill="#171d22"/>
+              <rect x="42" y="142" width="96" height="8" rx="4" fill="#2ea67a"/>
+              <g class="anim-shift">
+                <rect x="130" y="134" width="16" height="24" rx="4" fill="#eef2f5"/>
+                <line x1="138" y1="140" x2="138" y2="152" stroke="#1e272e" stroke-width="1.5"/>
+              </g>
+              <!-- VU Meter bars -->
+              <rect x="206" y="40" width="72" height="118" rx="8" fill="#171d22"/>
+              <g class="anim-bar">
+                <rect x="220" y="128" width="18" height="18" rx="2" fill="#2ea67a"/>
+                <rect x="220" y="106" width="18" height="18" rx="2" fill="#2ea67a"/>
+                <rect x="220" y="84" width="18" height="18" rx="2" fill="#2ea67a"/>
+                <rect x="220" y="62" width="18" height="18" rx="2" fill="#e08e26"/>
+              </g>
+              <g class="anim-bar">
+                <rect x="246" y="128" width="18" height="18" rx="2" fill="#2ea67a"/>
+                <rect x="246" y="106" width="18" height="18" rx="2" fill="#2ea67a"/>
+                <rect x="246" y="84" width="18" height="18" rx="2" fill="#e08e26"/>
+                <rect x="246" y="62" width="18" height="18" rx="2" fill="#d94f3d" opacity="0.45"/>
+              </g>
+            </svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-meta">
+              <span class="tile-index">02</span>
+              <span class="tile-kind">Windows utilita</span>
+            </div>
+            <h2 class="tile-title">Obevalon Audio Control Panel</h2>
+            <p class="tile-desc">
+              Přenosný nástroj pro Windows 10/11 na rychlé přepínání zvukových výstupů (reproduktory ↔ HDMI projektor) a ovládání mikrofonu.
+            </p>
+            <div class="tile-footer">
+              <span class="tile-dest">
+                <svg class="tile-dest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                GitHub Release
+              </span>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3. obevalon_ranni_beh_pres_vratnici -->
+        <a
+          class="project-tile"
+          id="tile-ranni-beh-pres-vratnici"
+          href="https://vlapri.github.io/obevalon_ranni_beh_pres_vratnici/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-category="games"
+        >
+          <div class="tile-visual">
+            <svg class="tile-art" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="200" fill="#2c2427"/>
+              <!-- Corridor wall -->
+              <rect x="0" y="0" width="320" height="148" fill="#d98736"/>
+              <rect x="0" y="106" width="320" height="42" fill="#8f323b"/>
+              <rect x="0" y="148" width="320" height="52" fill="#3a3335"/>
+              <!-- Floor perspective lines -->
+              <line x1="0" y1="168" x2="320" y2="168" stroke="#534a4d" stroke-width="2"/>
+              <!-- School clock 07:58 -->
+              <rect x="28" y="24" width="118" height="50" rx="8" fill="#1c181a" stroke="#f5ecd9" stroke-width="2.5"/>
+              <text x="87" y="57" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600" fill="#ff5a45">07:58</text>
+              <!-- Gatehouse booth -->
+              <rect x="206" y="42" width="90" height="106" rx="4" fill="#2a2224"/>
+              <rect x="218" y="54" width="66" height="44" rx="3" fill="#f3e6cb"/>
+              <text x="251" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#1c181a">VRÁTNICE</text>
+              <!-- Gatekeeper silhouette -->
+              <circle cx="251" cy="76" r="10" fill="#2a2224"/>
+              <path d="M235 98 C237 88 265 88 267 98 Z" fill="#2a2224"/>
+              <!-- Sprinting student -->
+              <g class="anim-shift">
+                <!-- Speed lines -->
+                <line x1="34" y1="118" x2="66" y2="118" stroke="#fbf5e6" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+                <line x1="22" y1="132" x2="58" y2="132" stroke="#fbf5e6" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+                <!-- Backpack -->
+                <rect x="86" y="108" width="18" height="24" rx="5" fill="#1d4d73" transform="rotate(-14 95 120)"/>
+                <!-- Runner figure -->
+                <circle cx="122" cy="96" r="11" fill="#1c181a"/>
+                <path d="M116 108 L104 134 L82 146 M114 122 L134 146 L152 142" stroke="#1c181a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M118 112 L142 118 M112 114 L92 126" stroke="#1c181a" stroke-width="6" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-meta">
+              <span class="tile-index">03</span>
+              <span class="tile-kind">Prohlížečová hra</span>
+            </div>
+            <h2 class="tile-title">Ranní běh přes vrátnici</h2>
+            <p class="tile-desc">
+              7:58 — zvoní za dvě minuty! 2D runner hra z prostředí průmyslovky s překážkami na chodbě a finálním výslechem u zástupce ředitele.
+            </p>
+            <div class="tile-footer">
+              <span class="tile-dest">
+                <svg class="tile-dest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                Hrát na GitHub Pages
+              </span>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4. obevalon_soustruh_vs_mistr -->
+        <a
+          class="project-tile"
+          id="tile-soustruh-vs-mistr"
+          href="https://vlapri.github.io/obevalon_soustruh_vs_mistr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-category="games"
+        >
+          <div class="tile-visual">
+            <svg class="tile-art" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="200" fill="#1a3958"/>
+              <!-- Technical drawing border -->
+              <rect x="14" y="14" width="292" height="172" rx="4" fill="none" stroke="#dbe8f5" stroke-opacity="0.28" stroke-width="1.5"/>
+              <!-- Dimension callout -->
+              <line x1="128" y1="42" x2="254" y2="42" stroke="#dbe8f5" stroke-width="1.4"/>
+              <line x1="128" y1="36" x2="128" y2="62" stroke="#dbe8f5" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="254" y1="36" x2="254" y2="74" stroke="#dbe8f5" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <rect x="150" y="29" width="84" height="22" rx="4" fill="#1a3958"/>
+              <text x="192" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#f2c45a">±0,01 mm</text>
+              <!-- Lathe headstock & rotating chuck -->
+              <rect x="26" y="64" width="44" height="82" rx="4" fill="#32597d" stroke="#a8c3dc" stroke-width="1.5"/>
+              <g class="anim-spin">
+                <circle cx="88" cy="105" r="30" fill="#7c96ad" stroke="#dbe8f5" stroke-width="2"/>
+                <circle cx="88" cy="105" r="14" fill="#1a3958"/>
+                <rect x="84" y="72" width="8" height="16" rx="1.5" fill="#dbe8f5"/>
+                <rect x="61" y="114" width="16" height="8" rx="1.5" fill="#dbe8f5" transform="rotate(-30 69 118)"/>
+                <rect x="99" y="114" width="16" height="8" rx="1.5" fill="#dbe8f5" transform="rotate(30 107 118)"/>
+              </g>
+              <!-- Machined steel shaft -->
+              <rect x="118" y="83" width="52" height="44" fill="#b4c8da" stroke="#eef5fc" stroke-width="1.5"/>
+              <rect x="170" y="90" width="84" height="30" fill="#d0dfec" stroke="#eef5fc" stroke-width="1.5"/>
+              <polygon points="254,90 270,105 254,120" fill="#8ca7bf"/>
+              <!-- Centerline -->
+              <line x1="112" y1="105" x2="282" y2="105" stroke="#f2c45a" stroke-width="1.2" stroke-dasharray="10 4 2 4"/>
+              <!-- Cutting tool + sparks -->
+              <g class="anim-shift">
+                <polygon points="184,122 198,136 184,172 168,172" fill="#e08e26" stroke="#fff3d6" stroke-width="1.5"/>
+                <circle cx="182" cy="122" r="4" fill="#ffd966"/>
+                <path d="M180 124 L164 140 M184 128 L196 146 M174 122 L156 128" stroke="#ffd966" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <text x="292" y="176" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#a8c3dc">TOS SV 18RA</text>
+            </svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-meta">
+              <span class="tile-index">04</span>
+              <span class="tile-kind">Prohlížečová hra</span>
+            </div>
+            <h2 class="tile-title">Soustruh vs. Mistr</h2>
+            <p class="tile-desc">
+              Balanční a multitaskingová arkáda ze strojních dílen u legendárního soustruhu TOS SV 18RA. Vysoustruž hřídel na setinu milimetru.
+            </p>
+            <div class="tile-footer">
+              <span class="tile-dest">
+                <svg class="tile-dest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                Hrát na GitHub Pages
+              </span>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 5. obevalon_revizakova_nocni_mura -->
+        <a
+          class="project-tile"
+          id="tile-revizakova-nocni-mura"
+          href="https://vlapri.github.io/obevalon_revizakova_nocni_mura/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-category="games"
+        >
+          <div class="tile-visual">
+            <svg class="tile-art" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="200" fill="#251d1a"/>
+              <!-- Bakelite panel -->
+              <rect x="20" y="20" width="280" height="160" rx="10" fill="#322723" stroke="#524038" stroke-width="1.5"/>
+              <!-- Analog meter housing -->
+              <rect x="38" y="36" width="136" height="94" rx="8" fill="#f3ebd8" stroke="#1a1412" stroke-width="3"/>
+              <!-- Scale arc -->
+              <path d="M58 106 A48 48 0 0 1 154 106" fill="none" stroke="#251d1a" stroke-width="4" stroke-linecap="round"/>
+              <path d="M128 65 A48 48 0 0 1 154 106" fill="none" stroke="#c83737" stroke-width="6" stroke-linecap="round"/>
+              <text x="106" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#251d1a">230 V ~</text>
+              <!-- Meter needle -->
+              <g class="anim-spin">
+                <line x1="106" y1="108" x2="142" y2="72" stroke="#c83737" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="106" cy="108" r="5" fill="#1a1412"/>
+              </g>
+              <!-- High voltage warning triangle -->
+              <g class="anim-pulse">
+                <polygon points="238,40 282,118 194,118" fill="#f0b429" stroke="#1a1412" stroke-width="4" stroke-linejoin="round"/>
+                <polygon points="241,62 225,90 238,90 232,110 253,82 240,82" fill="#1a1412"/>
+              </g>
+              <!-- Wires & terminals at bottom -->
+              <circle cx="56" cy="156" r="7" fill="#c76332" stroke="#1a1412" stroke-width="2"/>
+              <circle cx="96" cy="156" r="7" fill="#2d6da3" stroke="#1a1412" stroke-width="2"/>
+              <circle cx="136" cy="156" r="7" fill="#d9a426" stroke="#1a1412" stroke-width="2"/>
+              <path d="M56 156 C84 140 144 174 198 152" fill="none" stroke="#c76332" stroke-width="4" stroke-linecap="round"/>
+              <path d="M96 156 C128 172 174 140 220 156" fill="none" stroke="#3c8cc9" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="238" y="142" width="46" height="24" rx="5" fill="#1a1412" stroke="#524038" stroke-width="1"/>
+              <text x="261" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#f0b429">60 s</text>
+            </svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-meta">
+              <span class="tile-index">05</span>
+              <span class="tile-kind">Prohlížečová hra</span>
+            </div>
+            <h2 class="tile-title">Revizákův noční můr</h2>
+            <p class="tile-desc">
+              Postřehová arkádová hra ze školní elektrodílny. Přežij 60 sekund před příchodem maturitní komise a udrž šest bastlů v jednom kuse!
+            </p>
+            <div class="tile-footer">
+              <span class="tile-dest">
+                <svg class="tile-dest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                Hrát na GitHub Pages
+              </span>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 6. obevalon_solder_wars -->
+        <a
+          class="project-tile"
+          id="tile-solder-wars"
+          href="https://vlapri.github.io/obevalon_solder_wars/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-category="games"
+        >
+          <div class="tile-visual">
+            <svg class="tile-art" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="200" fill="#101b26"/>
+              <!-- Subtle stars -->
+              <circle cx="144" cy="28" r="1.5" fill="#eaf2f7" opacity="0.6"/>
+              <circle cx="188" cy="46" r="1" fill="#eaf2f7" opacity="0.45"/>
+              <circle cx="294" cy="86" r="1.6" fill="#38d9f5" opacity="0.7"/>
+              <circle cx="264" cy="108" r="1" fill="#eaf2f7" opacity="0.5"/>
+              <!-- Temperature readout badge -->
+              <rect x="20" y="18" width="58" height="22" rx="4" fill="#182838" stroke="#38d9f5" stroke-opacity="0.4" stroke-width="1"/>
+              <text x="49" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#38d9f5">350 °C</text>
+              <!-- PCB board at bottom -->
+              <rect x="24" y="130" width="272" height="50" rx="6" fill="#14453a" stroke="#2a7362" stroke-width="1.5"/>
+              <path d="M44 155 L110 155 L126 144 L178 144" fill="none" stroke="#cf7d3e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M276 164 L214 164 L196 155 L178 155" fill="none" stroke="#cf7d3e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Copper pad & shiny solder joint -->
+              <circle cx="178" cy="150" r="13" fill="#cf7d3e"/>
+              <circle cx="178" cy="150" r="8" fill="#dbe5ee"/>
+              <circle cx="175" cy="147" r="2.5" fill="#ffffff"/>
+              <!-- Droid dome R2-Cin2 -->
+              <g class="anim-bob">
+                <path d="M46 112 A34 34 0 0 1 114 112 Z" fill="#d8e3ec"/>
+                <rect x="46" y="112" width="68" height="12" fill="#2c6fa8"/>
+                <rect x="66" y="88" width="28" height="16" rx="4" fill="#2c6fa8"/>
+                <circle cx="80" cy="96" r="5" fill="#101b26"/>
+                <circle cx="80" cy="96" r="2.5" fill="#38d9f5"/>
+                <rect x="52" y="104" width="10" height="4" rx="1" fill="#ff9f1c"/>
+              </g>
+              <!-- Soldering iron -->
+              <g class="anim-shift">
+                <path d="M268 38 L216 96" stroke="#2c6fa8" stroke-width="18" stroke-linecap="round"/>
+                <path d="M216 96 L194 121" stroke="#9eb1c0" stroke-width="9" stroke-linecap="round"/>
+                <polygon points="197,118 190,124 180,145" fill="#ff9f1c"/>
+                <circle cx="182" cy="143" r="6" fill="#ff9f1c" opacity="0.35"/>
+              </g>
+            </svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-meta">
+              <span class="tile-index">06</span>
+              <span class="tile-kind">Prohlížečová hra</span>
+            </div>
+            <h2 class="tile-title">Solder Wars: Pájecí akademie</h2>
+            <p class="tile-desc">
+              Výuková hra z paluby vesmírné lodi. Nauč se správný technologický postup ručního pájení pod vedením instruktora R2-Cín2.
+            </p>
+            <div class="tile-footer">
+              <span class="tile-dest">
+                <svg class="tile-dest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                Hrát na GitHub Pages
+              </span>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 7. obevalon_skolni_bastlir -->
+        <a
+          class="project-tile"
+          id="tile-skolni-bastlir"
+          href="https://vlapri.github.io/obevalon_skolni_bastlir/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-category="games"
+        >
+          <div class="tile-visual">
+            <svg class="tile-art" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="200" fill="#1b3a2e"/>
+              <!-- Chalkboard wooden ledge -->
+              <rect x="0" y="182" width="320" height="18" fill="#6b4b32"/>
+              <!-- School PA speaker box -->
+              <rect x="44" y="42" width="114" height="106" rx="10" fill="#d8cfc0" stroke="#1a2621" stroke-width="3"/>
+              <!-- Speaker grill -->
+              <line x1="62" y1="68" x2="140" y2="68" stroke="#4d5953" stroke-width="4" stroke-linecap="round"/>
+              <line x1="62" y1="84" x2="140" y2="84" stroke="#4d5953" stroke-width="4" stroke-linecap="round"/>
+              <line x1="62" y1="100" x2="140" y2="100" stroke="#4d5953" stroke-width="4" stroke-linecap="round"/>
+              <line x1="62" y1="116" x2="140" y2="116" stroke="#4d5953" stroke-width="4" stroke-linecap="round"/>
+              <!-- Duct tape cross patch -->
+              <g class="anim-bob">
+                <rect x="92" y="76" width="90" height="24" rx="2" fill="#adb8bf" stroke="#5f6c73" stroke-width="1.5" transform="rotate(-18 137 88)"/>
+                <rect x="92" y="76" width="90" height="24" rx="2" fill="#c1cbd1" stroke="#5f6c73" stroke-width="1.5" transform="rotate(24 137 88)"/>
+              </g>
+              <!-- Pliers & glue/wire motif -->
+              <g class="anim-shift">
+                <!-- Roll of insulation tape -->
+                <circle cx="242" cy="118" r="34" fill="#e0952b" stroke="#182b23" stroke-width="3"/>
+                <circle cx="242" cy="118" r="15" fill="#1b3a2e" stroke="#182b23" stroke-width="3"/>
+                <!-- Wire tail -->
+                <path d="M158 138 C178 156 202 156 218 140" fill="none" stroke="#f0c846" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <!-- 3 Fuse pips -->
+              <rect x="202" y="34" width="24" height="24" rx="6" fill="#254f3f" stroke="#4b8a72" stroke-width="1.5"/>
+              <rect x="232" y="34" width="24" height="24" rx="6" fill="#254f3f" stroke="#4b8a72" stroke-width="1.5"/>
+              <rect x="262" y="34" width="24" height="24" rx="6" fill="#254f3f" stroke="#4b8a72" stroke-width="1.5"/>
+              <path d="M215 39 L209 47 L214 47 L212 53 L219 45 L214 45 Z" fill="#f0c846"/>
+              <path d="M245 39 L239 47 L244 47 L242 53 L249 45 L244 45 Z" fill="#f0c846"/>
+              <path d="M275 39 L269 47 L274 47 L272 53 L279 45 L274 45 Z" fill="#f0c846"/>
+            </svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-meta">
+              <span class="tile-index">07</span>
+              <span class="tile-kind">Prohlížečová hra</span>
+            </div>
+            <h2 class="tile-title">Školní bastlíř</h2>
+            <p class="tile-desc">
+              Rychlá skládačka na čas ve stylu WarioWare: zachraň rozhlas, automat na bagety i projektor jen s izolačkou, drátem a tavnou pistolí.
+            </p>
+            <div class="tile-footer">
+              <span class="tile-dest">
+                <svg class="tile-dest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                Hrát na GitHub Pages
+              </span>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 8. obevalon_velzapokalypsa -->
+        <a
+          class="project-tile"
+          id="tile-velzapokalypsa"
+          href="https://vlapri.github.io/obevalon_velzapokalypsa/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-category="games"
+        >
+          <div class="tile-visual">
+            <svg class="tile-art" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="200" fill="#14171c"/>
+              <!-- Classroom architectural perspective -->
+              <polygon points="0,0 100,44 100,152 0,200" fill="#1e232b"/>
+              <polygon points="320,0 220,44 220,152 320,200" fill="#1e232b"/>
+              <rect x="100" y="44" width="120" height="108" fill="#272d36"/>
+              <!-- Backlit window glow -->
+              <rect x="118" y="58" width="84" height="54" rx="2" fill="#e09626" opacity="0.22"/>
+              <!-- Silhouette -->
+              <circle cx="160" cy="100" r="12" fill="#111418"/>
+              <path d="M138 152 L144 116 L176 116 L182 152 Z" fill="#111418"/>
+              <!-- Top HUD badges -->
+              <rect x="20" y="18" width="46" height="22" rx="4" fill="#d98d24"/>
+              <text x="43" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#14171c">U08</text>
+              <rect x="242" y="18" width="58" height="22" rx="4" fill="#232933" stroke="#d98d24" stroke-opacity="0.45" stroke-width="1"/>
+              <text x="271" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#e8eef4">360°</text>
+              <!-- Tactical crosshair -->
+              <g class="anim-pulse">
+                <circle cx="160" cy="102" r="32" fill="none" stroke="#e59a24" stroke-width="2.5"/>
+                <circle cx="160" cy="102" r="18" fill="none" stroke="#e59a24" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <line x1="160" y1="56" x2="160" y2="82" stroke="#d9383a" stroke-width="3" stroke-linecap="round"/>
+                <line x1="160" y1="122" x2="160" y2="148" stroke="#d9383a" stroke-width="3" stroke-linecap="round"/>
+                <line x1="114" y1="102" x2="140" y2="102" stroke="#d9383a" stroke-width="3" stroke-linecap="round"/>
+                <line x1="180" y1="102" x2="206" y2="102" stroke="#d9383a" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="160" cy="102" r="3.5" fill="#d9383a"/>
+              </g>
+              <text x="160" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#8f9aa6">SOŠ VELEŠÍN • 15 UČEBEN</text>
+            </svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-meta">
+              <span class="tile-index">08</span>
+              <span class="tile-kind">Prohlížečová hra</span>
+            </div>
+            <h2 class="tile-title">VELZAPOKALYPSA</h2>
+            <p class="tile-desc">
+              Prohlížečová 360° FPS zombie střílečka zasazená do reálných učeben a laboratoří SOŠ strojní a elektrotechnická Velešín.
+            </p>
+            <div class="tile-footer">
+              <span class="tile-dest">
+                <svg class="tile-dest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                Hrát na GitHub Pages
+              </span>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Obevalon · Rozcestník projektů na GitHubu a GitHub Pages</span>
+      <div class="footer-links">
+        <a class="footer-link" id="footer-github" href="https://github.com/vlapri" target="_blank" rel="noopener noreferrer">GitHub @vlapri</a>
+        <a class="footer-link" id="footer-repo" href="https://github.com/vlapri/obevalon" target="_blank" rel="noopener noreferrer">Zdrojový kód rozcestníku</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

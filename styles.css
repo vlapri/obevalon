@@ -361,8 +361,8 @@ body::before {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .project-tile {
@@ -632,15 +632,20 @@ body::before {
 .project-tile:nth-child(6) { animation-delay: 225ms; }
 .project-tile:nth-child(7) { animation-delay: 270ms; }
 .project-tile:nth-child(8) { animation-delay: 315ms; }
+.project-tile:nth-child(9) { animation-delay: 360ms; }
+
+.projects-grid[data-filtered="true"] .project-tile {
+  animation: none;
+}
 
 /* ==========================================================================
    Responsive Breakpoints
-   4 columns >= 1180px (2 clean rows of 4)
-   2 columns 620px–1179px (4 clean rows of 2)
+   3 columns >= 980px (3 clean rows of 3)
+   2 columns 620px–979px
    1 column  < 620px
    ========================================================================== */
 
-@media (max-width: 1179px) {
+@media (max-width: 979px) {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;

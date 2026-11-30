@@ -94,11 +94,11 @@
         <nav class="filter-bar" aria-label="Filtrovat projekty podle typu">
           <button class="filter-btn" id="filter-all" type="button" data-filter="all" aria-pressed="true">
             <span>Vše</span>
-            <span class="filter-count">8</span>
+            <span class="filter-count">9</span>
           </button>
           <button class="filter-btn" id="filter-games" type="button" data-filter="games" aria-pressed="false">
             <span>Hry</span>
-            <span class="filter-count">6</span>
+            <span class="filter-count">7</span>
           </button>
           <button class="filter-btn" id="filter-tools" type="button" data-filter="tools" aria-pressed="false">
             <span>Nástroje</span>
@@ -642,6 +642,77 @@
             <h2 class="tile-title">VELZAPOKALYPSA</h2>
             <p class="tile-desc">
               Prohlížečová 360° FPS zombie střílečka zasazená do reálných učeben a laboratoří SOŠ strojní a elektrotechnická Velešín.
+            </p>
+            <div class="tile-footer">
+              <span class="tile-dest">
+                <svg class="tile-dest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                Hrát na GitHub Pages
+              </span>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 9. obevalon_lovci_signalu -->
+        <a
+          class="project-tile"
+          id="tile-lovci-signalu"
+          href="https://vlapri.github.io/obevalon_lovci_signalu/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-category="games"
+        >
+          <div class="tile-visual">
+            <svg class="tile-art" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="200" fill="#102130"/>
+              <!-- Architectural floorplan rooms -->
+              <rect x="22" y="48" width="276" height="126" rx="4" fill="#162d42" stroke="#5b84a8" stroke-opacity="0.45" stroke-width="1.5"/>
+              <!-- Signal heatmap zones radiating from AP -->
+              <circle cx="116" cy="112" r="78" fill="#dc2626" opacity="0.14"/>
+              <circle cx="116" cy="112" r="56" fill="#eab308" opacity="0.18"/>
+              <circle cx="116" cy="112" r="34" fill="#22c55e" opacity="0.26"/>
+              <!-- Interior partition & thick concrete wall -->
+              <line x1="184" y1="48" x2="184" y2="96" stroke="#8fb3d4" stroke-width="6" stroke-linecap="square"/>
+              <line x1="184" y1="126" x2="184" y2="174" stroke="#8fb3d4" stroke-width="6" stroke-linecap="square"/>
+              <line x1="184" y1="112" x2="298" y2="112" stroke="#5b84a8" stroke-opacity="0.55" stroke-width="2.5"/>
+              <!-- Animated Wi-Fi signal arcs -->
+              <g class="anim-pulse">
+                <circle cx="116" cy="112" r="46" fill="none" stroke="#eab308" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="6 5"/>
+                <circle cx="116" cy="112" r="28" fill="none" stroke="#22c55e" stroke-opacity="0.85" stroke-width="2.2"/>
+                <circle cx="116" cy="112" r="11" fill="#0284c7" stroke="#e0f2fe" stroke-width="2.5"/>
+                <circle cx="116" cy="112" r="3.5" fill="#e0f2fe"/>
+              </g>
+              <!-- Weak signal client device behind concrete wall -->
+              <rect x="234" y="70" width="38" height="24" rx="4" fill="#0f1d2b" stroke="#dc2626" stroke-width="1.6"/>
+              <rect x="242" y="84" width="4" height="5" rx="1" fill="#dc2626"/>
+              <rect x="249" y="80" width="4" height="9" rx="1" fill="#475569"/>
+              <rect x="256" y="76" width="4" height="13" rx="1" fill="#475569"/>
+              <!-- Strong signal client in lower-right room -->
+              <rect x="234" y="132" width="38" height="24" rx="4" fill="#0f1d2b" stroke="#22c55e" stroke-width="1.6"/>
+              <rect x="242" y="146" width="4" height="5" rx="1" fill="#22c55e"/>
+              <rect x="249" y="142" width="4" height="9" rx="1" fill="#22c55e"/>
+              <rect x="256" y="138" width="4" height="13" rx="1" fill="#22c55e"/>
+              <!-- Top HUD badges -->
+              <rect x="22" y="16" width="66" height="22" rx="4" fill="#16354d" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1"/>
+              <text x="55" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#7dd3fc">-42 dBm</text>
+              <rect x="218" y="16" width="80" height="22" rx="4" fill="#16354d" stroke="#22c55e" stroke-opacity="0.45" stroke-width="1"/>
+              <text x="258" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#86efac">2.4 / 5 GHz</text>
+            </svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-meta">
+              <span class="tile-index">09</span>
+              <span class="tile-kind">Prohlížečová hra</span>
+            </div>
+            <h2 class="tile-title">Wi-Fi Architekt: Lovci signálu</h2>
+            <p class="tile-desc">
+              Výuková simulační hra o šíření Wi-Fi signálu, typech antén, útlumu stavebních materiálů a chytrém plánování kanálů.
             </p>
             <div class="tile-footer">
               <span class="tile-dest">

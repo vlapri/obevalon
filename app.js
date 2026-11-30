@@ -55,7 +55,12 @@
     document.querySelectorAll('.project-tile[data-category]')
   );
 
+  var grid = document.getElementById('projects-grid');
+
   function applyFilter(category) {
+    if (grid) {
+      grid.setAttribute('data-filtered', 'true');
+    }
     filterButtons.forEach(function (btn) {
       var active = btn.getAttribute('data-filter') === category;
       btn.setAttribute('aria-pressed', String(active));

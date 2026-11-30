@@ -12,6 +12,7 @@ Statická stránka připravená pro **GitHub Pages**, která slouží jako rozce
 6. **Solder Wars: Pájecí akademie** — [GitHub Pages](https://vlapri.github.io/obevalon_solder_wars/)
 7. **Školní bastlíř** — [GitHub Pages](https://vlapri.github.io/obevalon_skolni_bastlir/)
 8. **VELZAPOKALYPSA** — [GitHub Pages](https://vlapri.github.io/obevalon_velzapokalypsa/)
+9. **Wi-Fi Architekt: Lovci signálu** — [GitHub Pages](https://vlapri.github.io/obevalon_lovci_signalu/)
 
 ## Publikace na GitHub Pages
 

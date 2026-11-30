@@ -633,6 +633,7 @@ body::before {
 .project-tile:nth-child(7) { animation-delay: 270ms; }
 .project-tile:nth-child(8) { animation-delay: 315ms; }
 .project-tile:nth-child(9) { animation-delay: 360ms; }
+.project-tile:nth-child(10) { animation-delay: 405ms; }
 
 .projects-grid[data-filtered="true"] .project-tile {
   animation: none;

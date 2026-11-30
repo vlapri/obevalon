@@ -94,11 +94,11 @@
         <nav class="filter-bar" aria-label="Filtrovat projekty podle typu">
           <button class="filter-btn" id="filter-all" type="button" data-filter="all" aria-pressed="true">
             <span>Vše</span>
-            <span class="filter-count">9</span>
+            <span class="filter-count">10</span>
           </button>
           <button class="filter-btn" id="filter-games" type="button" data-filter="games" aria-pressed="false">
             <span>Hry</span>
-            <span class="filter-count">7</span>
+            <span class="filter-count">8</span>
           </button>
           <button class="filter-btn" id="filter-tools" type="button" data-filter="tools" aria-pressed="false">
             <span>Nástroje</span>
@@ -713,6 +713,96 @@
             <h2 class="tile-title">Wi-Fi Architekt: Lovci signálu</h2>
             <p class="tile-desc">
               Výuková simulační hra o šíření Wi-Fi signálu, typech antén, útlumu stavebních materiálů a chytrém plánování kanálů.
+            </p>
+            <div class="tile-footer">
+              <span class="tile-dest">
+                <svg class="tile-dest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                Hrát na GitHub Pages
+              </span>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 10. obevalon_krizovy_den_ve_vlanu -->
+        <a
+          class="project-tile"
+          id="tile-krizovy-den-ve-vlanu"
+          href="https://vlapri.github.io/obevalon_krizovy_den_ve_vlanu/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-category="games"
+        >
+          <div class="tile-visual">
+            <svg class="tile-art" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="200" fill="#0b1118"/>
+              <!-- Top HUD badges -->
+              <rect x="20" y="16" width="124" height="22" rx="4" fill="#131e2b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+              <text x="82" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#7dd3fc">VLAN 10 / 20 / 30</text>
+              <rect x="246" y="16" width="54" height="22" rx="4" fill="#131e2b" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1"/>
+              <text x="273" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#fbbf24">08:00</text>
+              <!-- 1U Managed Core Switch Chassis -->
+              <rect x="18" y="54" width="284" height="72" rx="7" fill="#162230" stroke="#2d435c" stroke-width="1.6"/>
+              <!-- Rack mounting ears -->
+              <circle cx="29" cy="68" r="2.6" fill="#0b1118" stroke="#5a718a" stroke-width="1"/>
+              <circle cx="29" cy="112" r="2.6" fill="#0b1118" stroke="#5a718a" stroke-width="1"/>
+              <circle cx="291" cy="68" r="2.6" fill="#0b1118" stroke="#5a718a" stroke-width="1"/>
+              <circle cx="291" cy="112" r="2.6" fill="#0b1118" stroke="#5a718a" stroke-width="1"/>
+              <!-- Status LEDs left -->
+              <circle cx="48" cy="75" r="3" fill="#22c55e"/>
+              <circle cx="48" cy="89" r="3" fill="#38bdf8"/>
+              <circle cx="48" cy="103" r="3" fill="#ef4444"/>
+              <!-- 6 RJ45 Switch Ports -->
+              <!-- Port 1 (VLAN 10 - cyan) -->
+              <rect x="68" y="72" width="28" height="28" rx="3" fill="#0b1118" stroke="#38bdf8" stroke-width="1.6"/>
+              <rect x="75" y="78" width="14" height="12" rx="1" fill="#1e2d3d"/>
+              <circle cx="82" cy="66" r="2.4" fill="#22c55e"/>
+              <!-- Port 2 (VLAN 10 - cyan) -->
+              <rect x="104" y="72" width="28" height="28" rx="3" fill="#0b1118" stroke="#38bdf8" stroke-width="1.6"/>
+              <rect x="111" y="78" width="14" height="12" rx="1" fill="#1e2d3d"/>
+              <circle cx="118" cy="66" r="2.4" fill="#22c55e"/>
+              <!-- Port 3 (VLAN 20 - green) -->
+              <rect x="140" y="72" width="28" height="28" rx="3" fill="#0b1118" stroke="#22c55e" stroke-width="1.6"/>
+              <rect x="147" y="78" width="14" height="12" rx="1" fill="#1e2d3d"/>
+              <circle cx="154" cy="66" r="2.4" fill="#22c55e"/>
+              <!-- Port 4 (VLAN 30 - amber) -->
+              <rect x="176" y="72" width="28" height="28" rx="3" fill="#0b1118" stroke="#f59e0b" stroke-width="1.6"/>
+              <rect x="183" y="78" width="14" height="12" rx="1" fill="#1e2d3d"/>
+              <circle cx="190" cy="66" r="2.4" fill="#f59e0b"/>
+              <!-- Port 5 & 6 (STP Loop Incident - red) -->
+              <rect x="212" y="72" width="28" height="28" rx="3" fill="#2a1215" stroke="#ef4444" stroke-width="2"/>
+              <rect x="219" y="78" width="14" height="12" rx="1" fill="#451a20"/>
+              <circle cx="226" cy="66" r="2.6" fill="#ef4444"/>
+              <rect x="248" y="72" width="28" height="28" rx="3" fill="#2a1215" stroke="#ef4444" stroke-width="2"/>
+              <rect x="255" y="78" width="14" height="12" rx="1" fill="#451a20"/>
+              <circle cx="262" cy="66" r="2.6" fill="#ef4444"/>
+              <!-- Loop patch cable connecting Port 5 -> Port 6 -->
+              <g class="anim-pulse">
+                <path d="M226 94 C226 146 262 146 262 94" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="244" cy="133" r="4" fill="#fbbf24"/>
+              </g>
+              <!-- Healthy uplink cable from Port 1 -->
+              <path d="M82 94 C82 132 54 146 34 150" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Bottom Syslog Console Strip -->
+              <rect x="20" y="154" width="280" height="28" rx="5" fill="#111a24" stroke="#223346" stroke-width="1.2"/>
+              <circle cx="34" cy="168" r="3.5" fill="#ef4444"/>
+              <text x="46" y="172" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="#fca5a5">ALERT: STP LOOP • PORT 05-06</text>
+            </svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-meta">
+              <span class="tile-index">10</span>
+              <span class="tile-kind">Prohlížečová hra</span>
+            </div>
+            <h2 class="tile-title">Školní ajťák: Krizový den ve VLANu</h2>
+            <p class="tile-desc">
+              Strategický síťový simulátor ze střední technické školy. Přežij den 8:00–14:00, zvládni síťové smyčky, ARP spoofing, výpadky UPS i poplachy.
             </p>
             <div class="tile-footer">
               <span class="tile-dest">

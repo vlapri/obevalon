@@ -13,6 +13,7 @@ Statická stránka připravená pro **GitHub Pages**, která slouží jako rozce
 7. **Školní bastlíř** — [GitHub Pages](https://vlapri.github.io/obevalon_skolni_bastlir/)
 8. **VELZAPOKALYPSA** — [GitHub Pages](https://vlapri.github.io/obevalon_velzapokalypsa/)
 9. **Wi-Fi Architekt: Lovci signálu** — [GitHub Pages](https://vlapri.github.io/obevalon_lovci_signalu/)
+10. **Školní ajťák: Krizový den ve VLANu** — [GitHub Pages](https://vlapri.github.io/obevalon_krizovy_den_ve_vlanu/)
 
 ## Publikace na GitHub Pages
 

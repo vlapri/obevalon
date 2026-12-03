@@ -14,6 +14,8 @@ Statická stránka připravená pro **GitHub Pages**, která slouží jako rozce
 8. **VELZAPOKALYPSA** — [GitHub Pages](https://vlapri.github.io/obevalon_velzapokalypsa/)
 9. **Wi-Fi Architekt: Lovci signálu** — [GitHub Pages](https://vlapri.github.io/obevalon_lovci_signalu/)
 10. **Školní ajťák: Krizový den ve VLANu** — [GitHub Pages](https://vlapri.github.io/obevalon_krizovy_den_ve_vlanu/)
+11. **Porovnat tabulky** — [GitHub Pages](https://vlapri.github.io/obevalon_tools/porovnat/)
+12. **Timer** — [GitHub Pages](https://vlapri.github.io/obevalon_tools/timer/)
 
 ## Publikace na GitHub Pages
 

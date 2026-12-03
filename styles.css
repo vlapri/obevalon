@@ -634,6 +634,8 @@ body::before {
 .project-tile:nth-child(8) { animation-delay: 315ms; }
 .project-tile:nth-child(9) { animation-delay: 360ms; }
 .project-tile:nth-child(10) { animation-delay: 405ms; }
+.project-tile:nth-child(11) { animation-delay: 450ms; }
+.project-tile:nth-child(12) { animation-delay: 495ms; }
 
 .projects-grid[data-filtered="true"] .project-tile {
   animation: none;
@@ -641,7 +643,7 @@ body::before {
 
 /* ==========================================================================
    Responsive Breakpoints
-   3 columns >= 980px (3 clean rows of 3)
+   3 columns >= 980px (4 clean rows of 3)
    2 columns 620px–979px
    1 column  < 620px
    ========================================================================== */
